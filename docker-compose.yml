@@ -1,0 +1,21 @@
+services:
+  servidor:
+    build:
+      context: ./servidor
+      dockerfile: Dockerfile
+    container_name: servidor
+    ports:
+      - 8081:8000
+    networks:
+      - red1
+  cliente:
+    build:
+      context: ./cliente
+      dockerfile: Dockerfile
+    container_name: cliente
+    networks:
+      - red1
+
+networks:
+  red1:
+    driver: bridge
